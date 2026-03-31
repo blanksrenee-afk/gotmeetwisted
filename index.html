@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Got Mee Twisted | Famous Steaks & Burgers</title>
+  <meta name="description" content="Got Mee Twisted food truck with real food photos, DoorDash ordering, pre-order buttons, and late-night pickup." />
+  <meta name="theme-color" content="#ff6a1f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>🔥 Fresh food • Big portions • Late-night flavor</span>
+      <div class="top-links">
+        <a href="tel:15049302980">(504) 930-2980</a>
+        <a href="https://instagram.com/got.metwisted" target="_blank" rel="noopener">@got.metwisted</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-name">Got Mee Twisted</div>
+        <div class="brand-sub">Famous Steaks &amp; Burgers</div>
+      </div>
+      <nav>
+        <a href="#order">Order</a>
+        <a href="#specials">Specials</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#menu">Menu</a>
+        <a href="#findus">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="status-bar" class="status-bar"></div>
+  <div id="soldout-bar" class="soldout-bar hidden">⚫ SOLD OUT — SEE YOU TOMORROW 🔥</div>
+  <div id="rush-text" class="rush-text">🔥 NOW SERVING — LIMITED BATCHES • UNTIL SOLD OUT</div>
+
+  <div class="admin-controls">
+    <button class="admin-btn" onclick="toggleSoldOut()">Toggle Sold Out</button>
+    <button class="admin-btn secondary" onclick="clearSoldOut()">Clear Sold Out</button>
+  </div>
+
+  <section class="hero">
+    <img src="hero-steak.jpg" alt="Steak plate with shrimp and loaded potatoes" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow">REAL FOOD PHOTOS • BIG BOLD FLAVOR • HOT OFF THE GRILL</p>
+      <h1>Steaks, burgers, wings, seafood, loaded potatoes and drinks that sell themselves.</h1>
+      <p class="hero-copy">Order on DoorDash, pre-pay your combo, pay for any item, or call in your pickup. Built to turn hungry visitors into customers fast.</p>
+      <div class="cta-row">
+        <a href="https://www.doordash.com/store/31450433" target="_blank" rel="noopener" class="btn btn-primary">🚗 Order DoorDash</a>
+        <a href="tel:15049302980" class="btn btn-secondary">📞 Call In Order</a>
+        <a href="https://instagram.com/got.metwisted" target="_blank" rel="noopener" class="btn btn-secondary">📱 Follow Instagram</a>
+      </div>
+      <div class="hero-pills">
+        <span>Open 6PM–1:30AM</span>
+        <span>Burgers come with fries</span>
+        <span>Platters come with fries</span>
+        <span>Late night eats</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="section order-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p>Order Fast</p>
+        <h2>Every way to buy in one place</h2>
+      </div>
+
+      <div class="order-grid">
+        <a href="https://www.doordash.com/store/31450433" target="_blank" rel="noopener" class="order-card doordash">
+          <div class="order-title">🚗 DoorDash</div>
+          <div class="order-sub">Delivery or pickup through DoorDash</div>
+        </a>
+
+        <a href="https://square.link/u/bX4CTR65" target="_blank" rel="noopener" class="order-card pay">
+          <div class="order-title">💳 Combo $25</div>
+          <div class="order-sub">Pre-order the Twisted Street Combo</div>
+        </a>
+
+        <a href="https://square.link/u/DoR8EdN4" target="_blank" rel="noopener" class="order-card pay">
+          <div class="order-title">💳 Feast $30</div>
+          <div class="order-sub">Pre-order the Big Back Feast</div>
+        </a>
+
+        <a href="https://square.link/u/iPUt6NDO" target="_blank" rel="noopener" class="order-card any">
+          <div class="order-title">💳 Any Item</div>
+          <div class="order-sub">Pay for any custom order or plate</div>
+        </a>
+
+        <a href="https://square.link/u/olHbG8cb" target="_blank" rel="noopener" class="order-card pay">
+          <div class="order-title">💳 Pay Now</div>
+          <div class="order-sub">General Square payment link</div>
+        </a>
+
+        <a href="tel:15049302980" class="order-card pickup">
+          <div class="order-title">📞 Call In Order</div>
+          <div class="order-sub">Fastest pickup option</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="specials" class="section dark">
+    <div class="wrap">
+      <div class="section-head">
+        <p>Daily Specials</p>
+        <h2>Tonight’s featured plate</h2>
+      </div>
+
+      <div class="special-banner">
+        <div class="special-copy">
+          <div class="special-kicker">SERVING TONIGHT</div>
+          <h3 id="special-title">Twisted Street Combo</h3>
+          <p id="special-desc">Cheeseburger, 5 fried wings and fries.</p>
+          <div class="special-price" id="special-price">$25</div>
+        </div>
+        <div class="special-actions">
+          <a href="https://square.link/u/bX4CTR65" target="_blank" rel="noopener" class="btn btn-primary">Pre-Order Special</a>
+          <button class="btn btn-secondary" onclick="nextSpecial()">Next Special</button>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini-box">🔥 Best move: call ahead</div>
+        <div class="mini-box">🍋 Add Twisted Lemonade for $4</div>
+        <div class="mini-box">📍 Follow Instagram for live location</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p>Best Sellers</p>
+        <h2>The items that close the sale</h2>
+      </div>
+
+      <div class="cards three">
+        <article class="card">
+          <img src="street-combo.jpg" alt="Twisted Street Combo with burger wings and fries">
+          <div class="badge">#1 Seller</div>
+          <h3>Twisted Street Combo</h3>
+          <p>Cheeseburger, 5 fried wings and fries</p>
+          <div class="price">$25</div>
+          <a href="https://square.link/u/bX4CTR65" target="_blank" rel="noopener" class="card-btn">Pre-Order Combo</a>
+        </article>
+
+        <article class="card">
+          <img src="seafood-burger.jpg" alt="Loaded seafood burger and fries">
+          <div class="badge badge-alt">Premium</div>
+          <h3>Loaded Seafood Burger Deluxe</h3>
+          <p>Crawfish, shrimp, cheese and crabmeat</p>
+          <div class="price">$30</div>
+          <a href="https://square.link/u/iPUt6NDO" target="_blank" rel="noopener" class="card-btn">Pay For This Item</a>
+        </article>
+
+        <article class="card">
+          <img src="wings-feast.jpg" alt="Big Back Feast wings and shrimp">
+          <div class="badge badge-alt">Big Plate</div>
+          <h3>Big Back Feast</h3>
+          <p>10 wings, 12 shrimp and fries</p>
+          <div class="price">$30</div>
+          <a href="https://square.link/u/DoR8EdN4" target="_blank" rel="noopener" class="card-btn">Pre-Order Feast</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap quick-upsells">
+      <div class="upsell">Add Twisted Lemonade <strong>$4</strong></div>
+      <div class="upsell">Upgrade to Loaded Potatoes <strong>+$5</strong></div>
+      <div class="upsell">Upgrade to Seafood Potatoes <strong>+$8</strong></div>
+      <div class="upsell">Twisted 7 Up Pound Cake <strong>$4 / slice</strong></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p>Food Gallery</p>
+        <h2>The real photos that make people hungry</h2>
+      </div>
+
+      <div class="gallery">
+        <figure class="gallery-item tall"><img src="combo-platter.jpg" alt="Loaded combo platter"><figcaption>Loaded combo platter</figcaption></figure>
+        <figure class="gallery-item"><img src="bacon-burger.jpg" alt="Loaded bacon burger"><figcaption>Loaded Bacon Burger</figcaption></figure>
+        <figure class="gallery-item"><img src="surf-turf.jpg" alt="Steak and shrimp"><figcaption>Steak + shrimp</figcaption></figure>
+        <figure class="gallery-item"><img src="seafood-potatoes.jpg" alt="Seafood potatoes"><figcaption>Seafood potatoes</figcaption></figure>
+        <figure class="gallery-item"><img src="loaded-fries.jpg" alt="Loaded fries"><figcaption>Twisted loaded fries</figcaption></figure>
+        <figure class="gallery-item"><img src="wings-feast.jpg" alt="Wings feast"><figcaption>Big Back Feast</figcaption></figure>
+        <figure class="gallery-item"><img src="wings-potatoes.jpg" alt="Wings and potatoes"><figcaption>Wings and potatoes</figcaption></figure>
+        <figure class="gallery-item"><img src="drink-blue-orange.jpg" alt="Twisted Lemonade flavors"><figcaption>Twisted Lemonade flavors</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section menu-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p>Menu Highlights</p>
+        <h2>Clear menu. Easy ordering.</h2>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-box">
+          <h3>Burgers</h3>
+          <div class="menu-item"><span>Philly Cheeseburger</span><strong>$18</strong></div>
+          <div class="menu-item note-line"><small>Onion, peppers, cheese</small></div>
+          <div class="menu-item"><span>Loaded Bacon Burger</span><strong>$18</strong></div>
+          <div class="menu-item"><span>Hotcheeseburger</span><strong>$18</strong></div>
+          <div class="menu-item"><span>Loaded Seafood Burger</span><strong>$25</strong></div>
+          <div class="menu-item"><span>Loaded Seafood Burger Deluxe</span><strong>$30</strong></div>
+          <div class="menu-item"><span>Big Ole Cheeseburger</span><strong>$13</strong></div>
+          <div class="menu-item"><span>Double Daddy</span><strong>$23</strong></div>
+        </div>
+
+        <div class="menu-box">
+          <h3>Combos & Wings</h3>
+          <div class="menu-item featured"><span>Twisted Street Combo</span><strong>$25</strong></div>
+          <div class="menu-item note-line"><small>Cheeseburger, 5 fried wings and fries</small></div>
+          <div class="menu-item"><span>5 Piece Fried Wings / Fries</span><strong>$10</strong></div>
+          <div class="menu-item"><span>10 Piece Fried Wings</span><strong>$15</strong></div>
+          <div class="menu-item"><span>Add Flavor</span><strong>$3</strong></div>
+          <div class="menu-item"><span>Big Back Feast</span><strong>$30</strong></div>
+        </div>
+
+        <div class="menu-box">
+          <h3>Steaks & Platters</h3>
+          <div class="menu-item"><span>Tropical Hawaiian Ribeye</span><strong>$40</strong></div>
+          <div class="menu-item note-line"><small>With loaded grilled potatoes • Add shrimp +$5</small></div>
+          <div class="menu-item"><span>Twisted T-Bone</span><strong>$40</strong></div>
+          <div class="menu-item note-line"><small>With loaded grilled potatoes • Add shrimp +$5</small></div>
+          <div class="menu-item"><span>Fish and Shrimp Combo</span><strong>$25</strong></div>
+          <div class="menu-item"><span>Double Hot Sausage on Bun w/ Cheese</span><strong>$13</strong></div>
+        </div>
+
+        <div class="menu-box">
+          <h3>Sides & Extras</h3>
+          <div class="menu-item"><span>Fries</span><strong>$5</strong></div>
+          <div class="menu-item"><span>Loaded Grilled Potatoes</span><strong>$14</strong></div>
+          <div class="menu-item"><span>Seafood Potatoes</span><strong>$20</strong></div>
+          <div class="menu-item"><span>Seafood Fries</span><strong>$20</strong></div>
+          <div class="menu-item"><span>Twisted Lemonade</span><strong>$4</strong></div>
+          <div class="menu-item"><span>Twisted 7 Up Pound Cake</span><strong>$4 / slice</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="findus" class="section dark">
+    <div class="wrap location-grid">
+      <div class="location-card">
+        <p class="section-mini">Find Us</p>
+        <h2>Pull up on us tonight</h2>
+        <p class="location-copy">Hot food, big portions, real flavor — serving until sold out.</p>
+        <div class="location-list">
+          <div class="pin">
+            <strong>1500 Block N. Claiborne Ave</strong>
+            <span>Under the Bridge</span>
+          </div>
+          <div class="pin">
+            <strong>1216 St. Bernard Ave</strong>
+            <span>New Orleans, LA</span>
+          </div>
+        </div>
+        <div class="location-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=1500+N+Claiborne+Ave+New+Orleans+LA" target="_blank" rel="noopener" class="btn btn-primary">Claiborne Directions</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=1216+St+Bernard+Ave+New+Orleans+LA" target="_blank" rel="noopener" class="btn btn-secondary">St. Bernard Directions</a>
+        </div>
+      </div>
+
+      <div class="location-card accent-card">
+        <div class="qr-wrap">
+          <img src='doordash-qr.png' alt='DoorDash QR code for Got Mee Twisted'>
+        </div>
+        <h3>Scan to order</h3>
+        <p>Print this QR code for your truck, tent, or menu board. Right now it goes straight to DoorDash.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="brand-name">Got Mee Twisted</div>
+        <div class="brand-sub">Famous Steaks &amp; Burgers</div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:15049302980">(504) 930-2980</a>
+        <a href="https://instagram.com/got.metwisted" target="_blank" rel="noopener">@got.metwisted</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const statusBar = document.getElementById("status-bar");
+    const soldOutBar = document.getElementById("soldout-bar");
+    const rushText = document.getElementById("rush-text");
+
+    let soldOut = localStorage.getItem("gmt_sold_out") === "true";
+
+    function applyStatus() {
+      const now = new Date();
+      const hour = now.getHours();
+      const minutes = now.getMinutes();
+      const isOpen = (hour >= 18) || (hour < 1 || (hour === 1 && minutes <= 30));
+
+      if (soldOut) {
+        statusBar.classList.add("hidden");
+        soldOutBar.classList.remove("hidden");
+        rushText.innerHTML = "⚫ SOLD OUT — CHECK INSTAGRAM FOR THE NEXT DROP";
+        return;
+      }
+
+      soldOutBar.classList.add("hidden");
+      statusBar.classList.remove("hidden");
+
+      if (isOpen) {
+        statusBar.innerHTML = "🔴 OPEN NOW — PULL UP 🔥";
+        statusBar.classList.remove("closed");
+        if (hour >= 0 && hour < 2) {
+          rushText.innerHTML = "🔥 LATE NIGHT EATS — LIMITED BATCHES • UNTIL SOLD OUT";
+        } else {
+          rushText.innerHTML = "🔥 NOW SERVING — LIMITED BATCHES • UNTIL SOLD OUT";
+        }
+      } else {
+        statusBar.innerHTML = "⚫ CLOSED — OPENS AT 6PM";
+        statusBar.classList.add("closed");
+        rushText.innerHTML = "📍 CHECK INSTAGRAM FOR TONIGHT'S LOCATION";
+      }
+    }
+
+    function toggleSoldOut() {
+      soldOut = !soldOut;
+      localStorage.setItem("gmt_sold_out", soldOut ? "true" : "false");
+      applyStatus();
+    }
+
+    function clearSoldOut() {
+      soldOut = false;
+      localStorage.setItem("gmt_sold_out", "false");
+      applyStatus();
+    }
+
+    const specials = [
+      {name:"Twisted Street Combo", desc:"Cheeseburger, 5 fried wings and fries.", price:"$25"},
+      {name:"Loaded Seafood Burger Deluxe", desc:"Shrimp, crawfish, cheese and crabmeat.", price:"$30"},
+      {name:"Big Back Feast", desc:"10 wings, 12 shrimp and fries.", price:"$30"},
+      {name:"Seafood Potatoes", desc:"Crawfish, shrimp, butter and cheese.", price:"$20"},
+      {name:"Tropical Hawaiian Ribeye", desc:"With loaded grilled potatoes. Add shrimp +$5.", price:"$40"}
+    ];
+
+    let current = 0;
+    function showSpecial() {
+      document.getElementById("special-title").innerHTML = specials[current].name;
+      document.getElementById("special-desc").innerHTML = specials[current].desc;
+      document.getElementById("special-price").innerHTML = specials[current].price;
+    }
+
+    function nextSpecial() {
+      current = (current + 1) % specials.length;
+      showSpecial();
+    }
+
+    showSpecial();
+    setInterval(nextSpecial, 5000);
+    applyStatus();
+  </script>
+</body>
+</html>
